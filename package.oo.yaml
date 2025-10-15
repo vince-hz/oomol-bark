@@ -1,0 +1,9 @@
+version: 1.0.0
+scripts:
+  # Script executed when the container is first loaded
+  # eg: bootstrap: poetry add pandas
+  bootstrap: |
+    npm install
+    poetry install --no-root
+name: bark
+repository: https://github.com/vince-hz/oomol-bark.git

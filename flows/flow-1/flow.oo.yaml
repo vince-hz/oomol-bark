@@ -1,0 +1,22 @@
+title: "Bark 通知工作流 - 使用默认服务器"
+nodes:
+  - node_id: bark#1
+    task: self::bark
+    inputs_from:
+      - handle: device_key
+      - handle: title
+        value: "测试标题 - redirect_url 功能"
+      - handle: body
+        value: "这是测试 redirect_url 参数的通知"
+      - handle: sound
+        value: "alarm"
+      - handle: level
+        value: "active"
+      - handle: redirect_url
+        value: "https://github.com"
+      - handle: icon
+        value: "https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png"
+      - handle: copy_content
+        value: "这是可复制的内容：测试 redirect_url 参数功能。"
+      - handle: url
+        value:

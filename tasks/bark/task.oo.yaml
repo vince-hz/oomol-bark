@@ -1,0 +1,184 @@
+inputs_def:
+  - handle: device_key
+    description: "Bark 设备密钥"
+    json_schema:
+      type: string
+    nullable: false
+  - handle: title
+    description: "通知标题"
+    json_schema:
+      type: string
+    nullable: false
+  - handle: body
+    description: "通知内容"
+    json_schema:
+      type: string
+    nullable: false
+  - handle: sound
+    description: "通知声音"
+    json_schema:
+      type: string
+      enum:
+        - "alarm"
+        - "anticipate"
+        - "bell"
+        - "birdsong"
+        - "bloom"
+        - "calypso"
+        - "chime"
+        - "choo"
+        - "circles"
+        - "complete"
+        - "hello"
+        - "input"
+        - "keys"
+        - "note"
+        - "popcorn"
+        - "pulse"
+        - "push"
+        - "shake"
+        - "sherbet"
+        - "silence"
+        - "sparkle"
+        - "spell"
+        - "suspense"
+        - "synth"
+        - "tape"
+        - "toast"
+        - "typewriters"
+        - "update"
+      ui:
+        widget: select
+        options:
+          - value: "alarm"
+            label: "Alarm (闹铃)"
+          - value: "anticipate"
+            label: "Anticipate (期待)"
+          - value: "bell"
+            label: "Bell (铃声)"
+          - value: "birdsong"
+            label: "Birdsong (鸟鸣)"
+          - value: "bloom"
+            label: "Bloom (绽放)"
+          - value: "calypso"
+            label: "Calypso (卡里普索)"
+          - value: "chime"
+            label: "Chime (钟声)"
+          - value: "choo"
+            label: "Choo (火车声)"
+          - value: "circles"
+            label: "Circles (圆圈)"
+          - value: "complete"
+            label: "Complete (完成)"
+          - value: "hello"
+            label: "Hello (你好)"
+          - value: "input"
+            label: "Input (输入)"
+          - value: "keys"
+            label: "Keys (按键)"
+          - value: "note"
+            label: "Note (音符)"
+          - value: "popcorn"
+            label: "Popcorn (爆米花)"
+          - value: "pulse"
+            label: "Pulse (脉冲)"
+          - value: "push"
+            label: "Push (推送)"
+          - value: "shake"
+            label: "Shake (摇晃)"
+          - value: "sherbet"
+            label: "Sherbet (雪葩)"
+          - value: "silence"
+            label: "Silence (静音)"
+          - value: "sparkle"
+            label: "Sparkle (闪烁)"
+          - value: "spell"
+            label: "Spell (咒语)"
+          - value: "suspense"
+            label: "Suspense (悬念)"
+          - value: "synth"
+            label: "Synth (合成器)"
+          - value: "tape"
+            label: "Tape (录音带)"
+          - value: "toast"
+            label: "Toast (提示)"
+          - value: "typewriters"
+            label: "Typewriters (打字机)"
+          - value: "update"
+            label: "Update (更新)"
+    nullable: false
+  - handle: redirect_url
+    description: "点击通知后跳转的链接"
+    json_schema:
+      type: string
+      ui:
+        widget: url
+        placeholder: "https://example.com"
+    nullable: true
+  - handle: url
+    description: "自定义服务器URL（用于替代默认的 api.day.app）"
+    json_schema:
+      type: string
+      pattern: "^https?://.*"
+      ui:
+        widget: url
+        placeholder: "https://your-bark-server.com"
+    nullable: true
+  - handle: icon
+    description: "通知图标URL"
+    json_schema:
+      type: string
+      pattern: "^https?://.*\\.(png|jpg|jpeg|gif|webp|svg)$"
+      ui:
+        widget: url
+        placeholder: "https://example.com/icon.png"
+    nullable: true
+  - handle: level
+    description: "通知级别"
+    json_schema:
+      type: string
+      enum:
+        - "active"
+        - "timeSensitive"
+        - "passive"
+        - "critical"
+      ui:
+        widget: select
+        options:
+          - value: "active"
+            label: "Active (活跃)"
+          - value: "timeSensitive"
+            label: "Time Sensitive (时间敏感)"
+          - value: "passive"
+            label: "Passive (被动)"
+          - value: "critical"
+            label: "Critical (紧急)"
+    nullable: false
+  - handle: copy_content
+    description: "可复制的内容"
+    json_schema:
+      type: string
+      ui:
+        widget: textarea
+        placeholder: "输入可复制的内容..."
+    nullable: true
+
+outputs_def:
+  - handle: result
+    description: "API 响应结果"
+    json_schema:
+      type: object
+  - handle: message
+    description: "响应消息"
+    json_schema:
+      type: string
+
+executor:
+  name: python
+  options:
+    entry: __init__.py
+    spawn: false
+
+title: "Bark 通知"
+icon: ":carbon:notification:"
+description: "发送 Bark 推送通知到 iOS/macOS 设备"
