@@ -7,3 +7,6 @@ scripts:
     poetry install --no-root
 name: bark
 repository: https://github.com/vince-hz/oomol-bark.git
+displayName: bark
+description: 基于 Bark 的推送通知工作流，用于向 iOS/macOS 设备发送通知。
+icon: ":twemoji:open-mailbox-with-raised-flag:"
